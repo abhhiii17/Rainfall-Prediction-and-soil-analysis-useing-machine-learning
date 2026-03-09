@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriculture Analysis Results</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            text-align: center;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 48px;
+            font-weight: bold;
+        }
+        .result-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 50px;
+        }
+        .left-section, .right-section {
+            width: 48%;
+        }
+        .recommendation {
+            font-size: 24px;
+            margin: 10px 0;
+        }
+        .footer {
+            margin-top: 50px;
+            font-size: 18px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Agriculture Analysis Results</h1>
+
+    <div class="result-container">
+        <div class="left-section">
+            <h3>Soil Analysis</h3>
+            <p><strong>Soil pH:</strong> {{ analysis['ph_value'] }}</p>
+            <p><strong>Soil Moisture Level:</strong> {{ analysis['moisture_level'] }}%</p>
+            <p><strong>Soil Type:</strong> {{ analysis['soil_type'] }}</p>
+            <p><strong>Temperature:</strong> {{ analysis['temperature'] }}°C</p>
+            <p><strong>Humidity:</strong> {{ analysis['humidity'] }}%</p>
+        </div>
+
+        <div class="right-section">
+            <h3>Recommendations</h3>
+            <div class="recommendation">
+                <strong>Recommendation:</strong> {{ analysis['recommendation'] }}
+            </div>
+            <div class="recommendation">
+                <strong>Best Crops:</strong> {{ analysis['best_crops'] }}
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; Ballari Institute of Technology and Management (BITM)</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriculture Soil Analysis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('/static/a13.jpg') no-repeat center center;
+            background-size: cover; /* Ensures the image fully covers the background */
+            background-color: #000; /* Fallback background color */
+            margin: 0;
+            padding: 20px;
+            color: #2c3e50;
+            position: relative;
+            height: 100vh; /* Ensures body takes full height */
+            background-attachment: fixed; /* Keeps the background fixed while scrolling */
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 48px;
+        }
+
+        form {
+            width: 50%;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+        }
+
+        label {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        h3 {
+            color: #ffffff;
+            text-align: center;
+        }
+
+        p {
+            color: #ffffff;
+            text-align: center;
+        }
+
+        /* Logo styling */
+        .logo {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            width: 300px;
+            height: auto;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <img src="/static/logo.png" alt="Logo" class="logo">
+
+    <h1>Agriculture Soil Analysis</h1>
+
+    <form method="POST" action="/process_agriculture_analysis">
+        <label for="ph_value">Soil pH Value:</label>
+        <input type="number" id="ph_value" name="ph_value" min="1" max="14" required><br>
+
+        <label for="soil_type">Soil Type:</label>
+        <select id="soil_type" name="soil_type" required>
+            <option value="Sandy">Sandy</option>
+            <option value="Clay">Clay</option>
+            <option value="Loamy">Loamy</option>
+        </select><br>
+
+        <label for="moisture_level">Moisture Level:</label>
+        <select id="moisture_level" name="moisture_level" required>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select><br>
+
+        <label for="temperature_range">Temperature Range (°C):</label>
+        <input type="text" id="temperature_range" name="temperature_range" placeholder="e.g., 15-30" required><br>
+
+        <button type="submit">Analyze</button>
+    </form>
+
+    <h3>How to Find pH Value and Temperature</h3>
+    <p>
+        1. **pH Value**: To measure the pH of your soil, you can use a soil pH testing kit. These are available at most garden stores, or you can send a sample to a lab. Alternatively, you can use a soil pH meter.
+        <br>
+        2. **Temperature**: You can find the current temperature in your region through local weather services or online weather portals like [AccuWeather](https://www.accuweather.com/) or [Weather.com](https://www.weather.com/).
+    </p>
+
+</body>
+</html>

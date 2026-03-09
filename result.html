@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rainfall Prediction Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: url('/static/r.gif'); /* Updated to use r.gif */
+            background-size: cover;
+            background-position: center;
+        }
+        h1 {
+            color: white; /* Change headline color to white */
+            text-align: center;
+            margin: 20px 0;
+            font-size: 48px;
+        }
+        h2 {
+            color: white; /* Change h2 headings (like chart names) to white */
+        }
+        .container {
+            display: flex;
+            flex: 1;
+        }
+        .left {
+            position: sticky;
+            top: 0; /* Keeps the left section at the top */
+            flex: 1;
+            padding: 20px;
+            overflow: auto;
+            height: 100vh; /* Ensure it takes up full screen height */
+            background-image: url('/static/ballari.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        .right {
+            flex: 2;
+            padding: 20px;
+            overflow-y: scroll; /* Allows scrolling of right section */
+            background-size: cover;
+            background-position: center;
+        }
+        .content {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .chart {
+            background-color: rgba(100, 100, 100, 0.8);
+            margin: 20px;
+            padding: 5px; /* Reduced padding around the graph */
+            border-radius: 10px;
+            text-align: center;
+        }
+        .chart img {
+            max-width: 100%;
+        }
+        .logo {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            width: 300px; /* Adjust size as needed */
+            height: auto;
+            z-index: 1000; /* Ensure it stays above other elements */
+        }
+        .agriculture-button {
+            display: block;
+            margin: 20px auto;
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .agriculture-button:hover {
+            background-color: #45a049;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <img src="/static/logo.png" alt="Logo" class="logo">
+    <h1>Rainfall Prediction Result</h1>
+    <div class="container">
+        <div class="left">
+            <div class="content">
+                <h2>Selected Location: {{ district }} - {{ taluk }} - {{ hobli }}</h2> <!-- Display the selected place -->
+                <h2>Monthly Rainfall Prediction (mm)</h2>
+                <table>
+                    <tr>
+                        <th>Month</th>
+                        <th>Rainfall (mm)</th>
+                    </tr>
+                    {% for month, rainfall in results['monthly'].items() %}
+                    <tr>
+                        <td>{{ month }}</td>
+                        <td>{{ rainfall }} mm</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+                <h2>Annual Rainfall Prediction(Jan-Dec)</h2>
+                <p>{{ results['annual'] }} mm</p>
+                <h2>Rainfall Prediction for Today</h2>
+                <p>{{ results['today'] }} mm (Average daily rainfall for {{ results['current_month'] }})</p>
+            </div>
+        </div>
+        <div class="right">
+            <div class="chart">
+                <h2>Pie Chart</h2>
+                <img src="data:image/png;base64,{{ results['pie_chart'] }}" alt="Pie Chart">
+            </div>
+            <div class="chart">
+                <h2>Bar Chart</h2>
+                <img src="data:image/png;base64,{{ results['bar_chart'] }}" alt="Bar Chart">
+            </div>
+        </div>
+    </div>
+    <button class="agriculture-button" onclick="window.location.href='/agriculture_analysis'">Agriculture Analysis</button>
+</body>
+</html>

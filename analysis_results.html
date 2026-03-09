@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriculture Analysis Results</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            text-align: center;
+            padding: 20px;
+            background-image: url('/static/af.jpg'); /* Background image af.jpg */
+            background-size: cover;
+            background-position: center;
+            color: white; /* White text for better visibility */
+        }
+        h1 {
+            font-size: 48px;
+            font-weight: bold;
+        }
+        .logo {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            width: 300px; /* Adjust logo size */
+            z-index: 1000; /* Keep logo on top */
+        }
+        .result-container {
+            width: 90%;
+            margin-top: 50px;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background for content */
+            border-radius: 10px;
+        }
+        h3 {
+            font-size: 32px; /* Increased font size for section headings like "Soil Analysis", "Recommendations" */
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .detail-table {
+            width: 90%;
+            margin: 20px auto;
+            text-align: left;
+            border-collapse: collapse;
+        }
+        .detail-table th,
+        .detail-table td {
+            padding: 12px;
+            font-size: 20px;
+        }
+        .detail-table th {
+            width: 40%;
+            font-size: 24px; /* Increased font size for table headings */
+        }
+        .detail-table td {
+            width: 60%;
+            font-weight: normal;
+        }
+        table {
+            width: 90%;
+            margin-top: 30px;
+            margin-bottom: 50px;
+            margin-left: auto;
+            margin-right: auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            font-size: 18px;
+            border: 1px solid #ddd; /* Border for the crops table */
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-size: 24px; /* Increased font size for crops table headings */
+        }
+        hr {
+            border: 1px solid #ddd;
+            margin: 20px 0;
+        }
+        .footer {
+            margin-top: 50px;
+            font-size: 18px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Logo -->
+    <img src="/static/logo.png" alt="Logo" class="logo"> <!-- Logo fixed in the top-left corner -->
+
+    <h1>Agriculture Analysis Results</h1>
+
+    <div class="result-container">
+        <!-- Displaying user details in table format (headings on one side, data on the other side) -->
+        <h3>Soil Analysis</h3>
+        <table class="detail-table">
+            <tr>
+                <th>Soil pH</th>
+                <td>{{ analysis['ph_value'] }}</td>
+            </tr>
+            <tr>
+                <th>Soil Moisture Level</th>
+                <td>{{ analysis['moisture_level'] }}</td>
+            </tr>
+            <tr>
+                <th>Soil Type</th>
+                <td>{{ analysis['soil_type'] }}</td>
+            </tr>
+            <tr>
+                <th>Temperature Range</th>
+                <td>{{ analysis['temperature_range'] }}°C</td>
+            </tr>
+        </table>
+
+        <h3>Recommendations</h3>
+        <table class="detail-table">
+            <tr>
+                <th>Recommendation</th>
+                <td>{{ analysis['recommendation'] }}</td>
+            </tr>
+        </table>
+        
+        <!-- Table for Best Crops Based on Annual Rainfall (with borders) -->
+        <h3>Best Crops Based on Annual Rainfall</h3>
+        {% if analysis['best_crops'] %}
+            <table>
+                <tr>
+                    <th>Crop Name</th>
+                    <th>Best Planting Month</th>
+                    <th>Soil Type</th>
+                    <th>Diseases</th>
+                    <th>Precautions</th>
+                </tr>
+                {% for crop in analysis['best_crops'] %}
+                    <tr>
+                        <td>{{ crop['Crop Name'] }}</td>
+                        <td>{{ crop['Best Planting Month'] }}</td>
+                        <td>{{ crop['Soil Type'] }}</td>
+                        <td>{{ crop['Diseases'] }}</td>
+                        <td>{{ crop['Precautions'] }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No crops match the given criteria.</p>
+        {% endif %}
+    </div>
+
+    <div class="footer">
+        <p>&copy; Ballari Institute of Technology and Management (BITM)</p>
+    </div>
+
+</body>
+</html>

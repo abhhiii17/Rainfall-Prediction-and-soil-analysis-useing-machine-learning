@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainfall Prediction</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Rainfall Prediction</h1>
+    <form id="rainfall-form">
+        <label for="district">Select a district:</label>
+        <select id="district" name="district" required>
+            <option value="" selected disabled>Select a district</option>
+            {% for district in districts %}
+                <option value="{{ district }}">{{ district }}</option>
+            {% endfor %}
+        </select>
+
+        <br>
+
+        <label for="taluk">Select a taluk:</label>
+        <select id="taluk" name="taluk" required>
+            <option value="" selected disabled>Select a taluk</option>
+        </select>
+
+        <br>
+
+        <label for="hobli">Select a hobli:</label>
+        <select id="hobli" name="hobli" required>
+            <option value="" selected disabled>Select a hobli</option>
+        </select>
+
+        <br>
+
+        <button type="submit">Predict Rainfall</button>
+    </form>
+
+    <div id="results" style="display:none;">
+        <h2>Predicted Rainfall</h2>
+        <h3>Monthly Rainfall</h3>
+        <ul id="monthly-rainfall"></ul>
+        <h3>Annual Rainfall</h3>
+        <p id="annual-rainfall"></p>
+        <h3>Today's Rainfall</h3>
+        <p id="today-rainfall"></p>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            $('#district').change(function() {
+                var district = $(this).val();
+                $.post('/get_taluks', {district: district}, function(data) {
+                    var talukSelect = $('#taluk');
+                    talukSelect.empty();
+                    talukSelect.append('<option value="" selected disabled>Select a taluk</option>');
+                    data.taluks.forEach(function(taluk) {
+                        talukSelect.append('<option value="' + taluk + '">' + taluk + '</option>');
+                    });
+                });
+            });
+
+            $('#taluk').change(function() {
+                var district = $('#district').val();
+                var taluk = $(this).val();
+                $.post('/get_hoblis', {district: district, taluk: taluk}, function(data) {
+                    var hobliSelect = $('#hobli');
+                    hobliSelect.empty();
+                    hobliSelect.append('<option value="" selected disabled>Select a hobli</option>');
+                    data.hoblis.forEach(function(hobli) {
+                        hobliSelect.append('<option value="' + hobli + '">' + hobli + '</option>');
+                    });
+                });
+            });
+
+            $('#rainfall-form').submit(function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+                $.post('/predict', formData, function(results) {
+                    $('#monthly-rainfall').empty();
+                    $.each(results.monthly, function(month, rainfall) {
+                        $('#monthly-rainfall').append('<li>' + month + ': ' + rainfall.toFixed(2) + ' mm</li>');
+                    });
+                    $('#annual-rainfall').text(results.annual.toFixed(2) + ' mm');
+                    $('#today-rainfall').text(results.today.toFixed(2) + ' mm for ' + results.current_month + ' ' + results.current_day);
+                    $('#results').show();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

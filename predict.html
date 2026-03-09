@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rainfall Prediction Results</title>
+  <style>
+    body {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Rainfall Prediction Results</h1>
+  <h2>Monthly Rainfall Prediction</h2>
+  <table>
+    <tr>
+      <th>Month</th>
+      <th>Rainfall (mm)</th>
+      <th>Percentage</th>
+    </tr>
+    {% for month, rainfall in results.monthly.items() %}
+      <tr>
+        <td>{{ month }}</td>
+        <td>{{ rainfall }}</td>
+        <td>{{ results.monthly_percentages[month] }}%</td>
+      </tr>
+    {% endfor %}
+  </table>
+  <h2>Annual Rainfall Prediction</h2>
+  <p>{{ results.annual }} mm</p>
+  <h2>Today's Rainfall Prediction</h2>
+  <p>{{ results.today }} mm</p>
+  <h2>Current Month and Day</h2>
+  <p>{{ results.current_month }} {{ results.current_day }}</p>
+  <h2>Pie Chart</h2>
+  <div id="pie-chart"></div>
+  <h2>Bar Chart</h2>
+  <div id="bar-chart"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+  <script>
+    const monthlyRainfall = {{ results.monthly | tojson }};
+    const monthlyPercentages = {{ results.monthly_percentages | tojson }};
+
+    const pieChart = new Chart(document.getElementById('pie-chart'), {
+      type: 'pie',
+      data: {
+        labels: Object.keys(monthlyRainfall),
+        datasets: [{
+          label: 'Rainfall',
+          data: Object.values(monthlyRainfall),
+          backgroundColor: [
+            'rgba(255, 99, 132, 0.2)',
+            'rgba(54, 162, 235, 0.2)',
+            'rgba(255, 206, 86, 0.2)',
+            'rgba(75, 192, 192, 0.2)',
+            'rgba(153, 102, 255, 0.2)',
+            'rgba(255, 159, 64, 0.2)'
+          ],
+          borderColor: [
+            'rgba(255, 99, 132, 1)',
+            'rgba(54, 162, 235, 1)',
+            'rgba(255, 206, 86, 1)',
+            'rgba(75, 192, 192, 1)',
+            'rgba(153, 102, 255, 1)',
+            'rgba(255, 159, 64, 1)'
+          ],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        title: {
+          display: true,
+          text: 'Monthly Rainfall Prediction'
+        }
+      }
+    });
+
+    const barChart = new Chart(document.getElementById('bar-chart'), {
+      type: 'bar',
+      data: {
+        labels: Object.keys(monthlyRainfall),
+        datasets: [{
+          label: 'Rainfall',
+          data: Object.values(monthlyRainfall),
+          backgroundColor: [
+            'rgba(255, 99, 132, 0.2)',
+            'rgba(54, 162, 235, 0.2)',
+            'rgba(255, 206, 86, 0.2)',
+            'rgba(75, 192, 192, 0.2)',
+            'rgba(153, 102, 255, 0.2)',
+            'rgba(255, 159, 64, 0.2)'
+          ],
+          borderColor: [
+            'rgba(255, 99, 132, 1)',
+            'rgba(54, 162, 235, 1)',
+            'rgba(255, 206, 86, 1)',
+            'rgba(75, 192, 192, 1)',
+            'rgba(153, 102, 255, 1)',
+            'rgba(255, 159, 64, 1)'
+          ],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        title: {
+          display: true,
+          text: 'Monthly Rainfall Prediction'
+        }
+      }
+    });
+  </script>
+</body>
+</html>

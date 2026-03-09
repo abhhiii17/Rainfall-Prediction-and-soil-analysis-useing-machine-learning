@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriculture Analysis Results</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            text-align: center;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 36px;
+            font-weight: bold;
+        }
+        .result-table {
+            width: 50%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        .result-table, th, td {
+            border: 1px solid black;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+        .footer {
+            margin-top: 40px;
+            font-size: 18px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Agriculture Analysis Results</h1>
+
+    <table class="result-table">
+        <tr>
+            <th>pH Value:</th>
+            <td>{{ ph_value }}</td>
+        </tr>
+        <tr>
+            <th>Moisture Level:</th>
+            <td>{{ moisture_level }}</td>
+        </tr>
+        <tr>
+            <th>Soil Type:</th>
+            <td>{{ soil_type }}</td>
+        </tr>
+        <tr>
+            <th>Temperature (°C):</th>
+            <td>{{ temperature }}</td>
+        </tr>
+        <tr>
+            <th>Humidity (%):</th>
+            <td>{{ humidity }}</td>
+        </tr>
+    </table>
+
+    <div class="footer">
+        <p>&copy; Ballari Institute of Technology and Management (BITM)</p>
+    </div>
+
+</body>
+</html>
